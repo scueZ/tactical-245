@@ -1,0 +1,11 @@
+# Build outputs
+bin/
+*.prg
+*.iq
+
+# Signing keys (keep private!)
+*.der
+*.pem
+
+# OS files
+.DS_Store

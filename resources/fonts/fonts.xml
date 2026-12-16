@@ -1,0 +1,4 @@
+<fonts>
+    <font id="ClockDigits" filename="ClockDigits.fnt"/>
+    <font id="StepDigits" filename="StepDigits.fnt"/>
+</fonts>
