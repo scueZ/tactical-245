@@ -1,6 +1,6 @@
 # Tactical 245 — Custom Garmin Forerunner 245 Watch Face
 
-![Tactical 245 Watch Face](assets/hero.jpg)
+![Tactical 245 Watch Face](assets/watchface.jpg)
 
 A clean, battery-friendly Monkey C watch face for the **Garmin Forerunner 245 (non-music)** (`fr245`).
 
