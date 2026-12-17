@@ -1,0 +1,5 @@
+<fonts>
+    <font id="ClockDigits" filename="ClockDigits.fnt" antialias="true" />
+    <font id="StepDigits" filename="StepDigits.fnt" antialias="true" />
+    <font id="SmallFont" filename="SmallFont.fnt" antialias="true" />
+</fonts>
