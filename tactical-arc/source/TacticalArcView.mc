@@ -12,7 +12,7 @@ class TacticalArcView extends WatchUi.WatchFace {
     // Strict FR245 64-color RGB222 palette (channels in {00, 55, AA, FF})
     private const COLOR_BG         = Graphics.COLOR_BLACK;
     private const COLOR_TEXT       = Graphics.COLOR_WHITE;
-    private const COLOR_GREEN      = 0x55FF00;
+    private const COLOR_GREEN      = 0x00FF00;
     private const COLOR_GREEN_MID  = 0x00AA00;
     private const COLOR_GREEN_DARK = 0x005500;
     private const COLOR_TRACK      = 0x555555;
@@ -32,8 +32,8 @@ class TacticalArcView extends WatchUi.WatchFace {
     private const RIGHT_ARC_START  = 326;
     private const RIGHT_ARC_END    = 32;
 
-    // Upper divider splits slightly right of center so "WED, DEC 16" has room without truncation
-    private const UPPER_SPLIT_X    = 132;
+    // Upper divider splits right of center so date gets wide room next to compact XX% battery
+    private const UPPER_SPLIT_X    = 146;
     private const UPPER_LINE_Y     = 63;
     private const LOWER_LINE_Y     = 152;
 
@@ -193,15 +193,15 @@ class TacticalArcView extends WatchUi.WatchFace {
         var dayStr = now.day.format("%d");
 
         var dateStr = Lang.format("$1$, $2$ $3$", [dow, mon, dayStr]);
-        var maxDateW = 74;
+        var maxDateW = 86;
         var dateW = dc.getTextWidthInPixels(dateStr, font);
         if (dateW > maxDateW) {
             dateStr = dow + " " + mon + " " + dayStr;
             dateW = dc.getTextWidthInPixels(dateStr, font);
         }
 
-        // Centered in left compartment [54 .. UPPER_SPLIT_X - 4] = [54..128], center = 91
-        var dateX = 91;
+        // Centered in left compartment [54..UPPER_SPLIT_X] = [54..146], center = 100
+        var dateX = 100;
         if (dateX + (dateW / 2) > UPPER_SPLIT_X - 4) {
             dateX = (UPPER_SPLIT_X - 4) - (dateW / 2);
         }
@@ -212,10 +212,10 @@ class TacticalArcView extends WatchUi.WatchFace {
         dc.setColor(COLOR_TEXT, Graphics.COLOR_TRANSPARENT);
         dc.drawText(dateX, textY, font, dateStr, Graphics.TEXT_JUSTIFY_CENTER);
 
-        // Battery readout centered in right compartment [UPPER_SPLIT_X + 4 .. 186] = [136..186], center = 161
+        // Battery readout centered in right compartment [UPPER_SPLIT_X..186] = [146..186], center = 166
         var batColor = (battery <= 20) ? COLOR_LOW_BAT : COLOR_TEXT;
         dc.setColor(batColor, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(161, textY, font, battery.format("%d") + "/100", Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(166, textY, font, battery.format("%d") + "%", Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     private function drawCenterTime(dc as Dc, cx as Number, deviceSettings as System.DeviceSettings) as Void {
